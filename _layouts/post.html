@@ -1,0 +1,16 @@
+---
+layout: default
+---
+<article class="post">
+  <a class="quiet-link back-link" href="{{ '/blog/' | relative_url }}">← All blog</a>
+  <header class="post-header">
+    <h1>{{ page.title | escape }}</h1>
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+      {% if page.updated %}<span> · Updated <time datetime="{{ page.updated | date_to_xmlschema }}">{{ page.updated | date: '%B %-d, %Y' }}</time></span>{% endif %}
+    </p>
+    {% if page.description %}<p class="page-intro">{{ page.description | escape }}</p>{% endif %}
+  </header>
+  <div class="prose">{{ content }}</div>
+  <div class="post-end"><a class="quiet-link" href="{{ '/blog/' | relative_url }}">← Back to all blog</a></div>
+</article>

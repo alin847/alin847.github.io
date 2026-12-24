@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="180" viewBox="0 0 720 180" role="img" aria-labelledby="title">
+  <title id="title">A client sends a request to a server, which queries a database.</title>
+  <rect width="720" height="180" fill="white"/>
+  <g fill="#fafafa" stroke="#333" stroke-width="1.5">
+    <rect x="24" y="50" width="160" height="80" rx="4"/>
+    <rect x="280" y="50" width="160" height="80" rx="4"/>
+    <rect x="536" y="50" width="160" height="80" rx="4"/>
+    <path d="M184 90h88m-8-6 8 6-8 6M440 90h88m-8-6 8 6-8 6" fill="none"/>
+  </g>
+  <g font-family="monospace" font-size="18" text-anchor="middle" fill="#222">
+    <text x="104" y="96">Client</text><text x="360" y="96">Server</text><text x="616" y="96">Database</text>
+  </g>
+</svg>

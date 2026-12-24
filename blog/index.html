@@ -1,0 +1,15 @@
+---
+layout: default
+title: Blog
+nav: blog
+---
+<section class="blog-index" aria-labelledby="blog-title">
+  <h1 id="blog-title">Blog</h1>
+  <div class="post-list">
+    {% for post in site.posts %}
+      {% include post-row.html %}
+    {% else %}
+      <p class="empty-state">No posts yet. Check back soon.</p>
+    {% endfor %}
+  </div>
+</section>

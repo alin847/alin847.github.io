@@ -1,0 +1,105 @@
+/* The whole site's appearance lives in this file. */
+:root {
+  color-scheme: light;
+  --text: #202020;
+  --muted: #707070;
+  --line: #e7e7e7;
+  --surface: #f7f7f7;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--text);
+  background: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-underline-offset: 4px; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.site { width: min(100% - 64px, 920px); margin-inline: auto; }
+.site-header { display: flex; align-items: center; justify-content: flex-end; padding-block: 38px; border-bottom: 1px solid var(--line); }
+.site-header a { text-decoration: none; }
+nav { display: flex; gap: 30px; font-size: 14px; }
+nav a { color: var(--muted); }
+nav a[aria-current="page"] { color: var(--text); text-decoration: underline; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { margin-bottom: 22px; font-size: clamp(36px, 5vw, 48px); line-height: 1.2; font-weight: 550; letter-spacing: -.045em; }
+h2 { font-size: 23px; line-height: 1.4; font-weight: 550; letter-spacing: -.025em; }
+.eyebrow { margin-bottom: 17px; color: var(--muted); font-size: 11px; font-weight: 500; letter-spacing: .13em; text-transform: uppercase; }
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) 216px; align-items: start; gap: 78px; padding-block: 82px 78px; }
+.bio { max-width: 590px; margin-bottom: 24px; line-height: 1.9; }
+.profile { display: block; width: 216px; height: 216px; margin-top: 36px; border: 1px solid var(--line); border-radius: 50%; object-fit: cover; }
+.social-links { display: flex; flex-wrap: wrap; gap: 25px; font-size: 14px; }
+.social-links a { text-decoration: none; }
+.social-links a:hover { text-decoration: underline; }
+.social-links span { margin-left: 4px; color: var(--muted); }
+.recent-posts { min-height: 245px; padding-bottom: 70px; }
+.section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.section-heading h2 { margin: 0; }
+.quiet-link { color: var(--muted); font-size: 13px; text-decoration: none; }
+.post-row { display: flex; align-items: baseline; justify-content: space-between; gap: 30px; padding-block: 25px; border-bottom: 1px solid var(--line); }
+.post-row h3 { margin-bottom: 4px; font-size: 17px; font-weight: 550; line-height: 1.5; }
+.post-row h3 a { text-decoration: none; }
+.post-row h3 a:hover { text-decoration: underline; }
+.post-arrow { display: inline-block; margin-left: 5px; color: var(--muted); font-size: 14px; }
+.post-row p { margin: 0; color: var(--muted); font-size: 14px; }
+.post-date { flex-shrink: 0; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; }
+.empty-state { padding-block: 26px; color: var(--muted); font-size: 14px; }
+.blog-index { min-height: 65vh; padding-block: 72px 90px; }
+.page-intro { color: var(--muted); font-size: 16px; }
+.post-list { margin-top: 46px; border-top: 1px solid var(--line); }
+.post { max-width: 720px; margin-inline: auto; padding-block: 45px 70px; }
+.back-link { display: inline-block; margin-bottom: 45px; }
+.post-header { margin-bottom: 42px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+.post-header h1 { font-size: clamp(32px, 5vw, 44px); }
+.post-meta { color: var(--muted); font-size: 13px; }
+.prose { overflow-wrap: break-word; }
+.prose h2 { margin-top: 42px; margin-bottom: 16px; }
+.prose h3 { margin-top: 30px; font-size: 18px; }
+.prose p, .prose ul, .prose ol, .prose blockquote { margin-bottom: 22px; }
+.prose li + li { margin-top: 5px; }
+.prose img { max-width: 100%; height: auto; }
+.prose figure { margin: 28px 0; }
+.prose figcaption, .figure-caption, .table-caption { color: var(--muted); font-size: 13px; text-align: center; }
+.prose blockquote { margin-inline: 0; padding: 2px 0 2px 22px; border-left: 2px solid #aaa; color: var(--muted); }
+.prose blockquote p:last-child { margin-bottom: 0; }
+code { padding: 2px 5px; border-radius: 3px; background: var(--surface); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .85em; }
+pre { overflow-x: auto; padding: 20px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); line-height: 1.65; }
+pre code { padding: 0; background: transparent; }
+.highlight .c, .highlight .c1, .highlight .cm { color: #737373; font-style: italic; }
+.highlight .k, .highlight .kd, .highlight .kn, .highlight .ow { font-weight: 700; }
+.highlight .s, .highlight .s1, .highlight .s2 { color: #555; }
+.highlight .nf, .highlight .nc { font-weight: 600; }
+.prose table { display: block; width: 100%; margin-block: 25px; overflow-x: auto; border-collapse: collapse; font-size: 14px; }
+.prose th, .prose td { padding: 10px 18px; border-bottom: 1px solid var(--line); text-align: left; }
+.prose th { border-bottom-color: #999; font-weight: 600; }
+.prose hr { margin-block: 35px; border: 0; border-top: 1px solid var(--line); }
+.prose .footnotes { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding-block: 8px; }
+.post-end { margin-top: 50px; padding-top: 22px; border-top: 1px solid var(--line); }
+.skip-link { position: absolute; top: -100px; left: 16px; padding: 8px 16px; background: #fff; z-index: 10; }
+.skip-link:focus { top: 8px; }
+
+@media (max-width: 700px) {
+  .site { width: calc(100% - 40px); }
+  .site-header { padding-block: 25px; }
+  nav { gap: 20px; }
+  .intro { grid-template-columns: minmax(0, 1fr) 130px; gap: 28px; padding-block: 55px; }
+  .profile { width: 130px; height: 130px; margin-top: 40px; }
+  .post-row { flex-direction: column; gap: 10px; }
+  .post-date { order: 0; }
+  .blog-index { padding-block: 50px 65px; }
+}
+@media (max-width: 480px) {
+  .intro { grid-template-columns: 1fr; gap: 28px; }
+  .profile { grid-row: 1; width: 100px; height: 100px; margin: 0; }
+  .prose th, .prose td { padding-inline: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

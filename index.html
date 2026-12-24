@@ -1,0 +1,29 @@
+---
+layout: default
+nav: home
+---
+<section class="intro" aria-labelledby="intro-title">
+  <div class="intro-copy">
+    <h1 id="intro-title">Hi, I'm Anthony.</h1>
+    <p class="bio">{{ site.bio | escape }}</p>
+    <div class="social-links" aria-label="Contact links">
+      {% if site.linkedin and site.linkedin != '' %}<a href="{{ site.linkedin | escape }}">LinkedIn <span aria-hidden="true">↗</span></a>{% endif %}
+      {% if site.github and site.github != '' %}<a href="{{ site.github | escape }}">GitHub <span aria-hidden="true">↗</span></a>{% endif %}
+      {% if site.email and site.email != '' %}<a href="mailto:{{ site.email | escape }}">Email <span aria-hidden="true">↗</span></a>{% endif %}
+    </div>
+  </div>
+  <img class="profile" src="{{ site.profile_image | relative_url }}" alt="Placeholder profile illustration for Anthony Lin" width="216" height="216">
+</section>
+
+<section class="recent-posts" aria-labelledby="recent-title">
+  <div class="section-heading">
+    <h2 id="recent-title">Recent blog</h2>
+    <a class="quiet-link" href="{{ '/blog/' | relative_url }}">All blog <span aria-hidden="true">→</span></a>
+  </div>
+  {% assign recent_posts = site.posts | sort: 'date' | reverse %}
+  {% for post in recent_posts limit: 3 %}
+    {% include post-row.html %}
+  {% else %}
+    <p class="empty-state">Nothing here yet. Notes on systems, AI, and things I'm learning, soon.</p>
+  {% endfor %}
+</section>
